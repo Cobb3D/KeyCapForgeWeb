@@ -7,6 +7,16 @@ e.g. 2026-10-08b; they're shown here in the current format.)
 
 ---
 
+## 11/28/2026a
+
+- **Letter set menu** (Maker tools, Letter caps plate). Pick which letters
+  go on a caps plate instead of typing them: All letters A–Z, Vowels
+  (A E I O U), Vowels + Y, Most-used letters (the 12 most common in
+  English: A D E H I L N O R S T U) or Less-used letters (the other 14,
+  for a small top-up batch). It fills the Letters box, which can still be
+  edited; typing your own switches the menu to Custom. Typing a letter
+  twice in the box puts twice as many of it on the plate.
+
 ## 11/24/2026b
 
 - **Version 1 / Version 2 buttons** (Shape & Size, full menu with Maker

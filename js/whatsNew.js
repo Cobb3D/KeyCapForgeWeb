@@ -9,6 +9,7 @@
 import { APP_VERSION } from './bugReport.js';
 
 export const WHATS_NEW = [
+  'Maker tools: a Letter set menu for caps plates. Print just the vowels, just the most-used letters, or the less-used ones, so you don\'t stock up on letters that rarely sell',
   'New key size: lower, straight-sided keys with rounder corners',
   'Smoother emoji: built at a much finer resolution, so their outlines, eyes and mouths are no longer blocky',
   'Letters now stand up from the caps: raised (embossed) 1mm by default',

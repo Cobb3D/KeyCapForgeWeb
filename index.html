@@ -329,6 +329,17 @@
         <p class="hint" id="makerNote">One 3MF with one base of each size, side by side on one plate, using the shape and theme picked here and the current base settings (cap shape, keyring, layout). A themed base (like Cow) takes the theme's base color with its pattern painted on. Bases only, no caps.</p>
         <h3 class="maker-sub">Letter caps plate</h3>
         <div class="row maker-range">
+          <label for="makerLetterSet">Letter set</label>
+          <select id="makerLetterSet">
+            <option value="ABCDEFGHIJKLMNOPQRSTUVWXYZ" selected>All letters A–Z (26)</option>
+            <option value="AEIOU">Vowels A E I O U (5)</option>
+            <option value="AEIOUY">Vowels + Y (6)</option>
+            <option value="ADEHILNORSTU">Most-used letters (12)</option>
+            <option value="BCFGJKMPQVWXYZ">Less-used letters (14)</option>
+            <option value="custom">Custom (type below)</option>
+          </select>
+        </div>
+        <div class="row maker-range">
           <label>Letters</label>
           <input type="text" id="makerLetters" value="ABCDEFGHIJKLMNOPQRSTUVWXYZ" maxlength="60" spellcheck="false">
         </div>
@@ -345,7 +356,7 @@
           <button class="btn ghost" id="makerCapsPreviewBtn" type="button">Preview</button>
           <button class="btn primary" id="makerCapsBtn" type="button">Export caps plate (3MF)</button>
         </div>
-        <p class="hint" id="makerCapsNote">One 3MF with full sets of the letters, shared evenly over the plates, sized for the print bed picked above the view (one file per plate, each centered on its bed). Uses the first cap's shape, font, legend style and colors. The back-right corner of each plate is left free for the prime tower.</p>
+        <p class="hint" id="makerCapsNote">One 3MF with full sets of the letters, shared evenly over the plates (pick a Letter set, or type your own: type a letter twice to get twice as many of it), sized for the print bed picked above the view (one file per plate, each centered on its bed). Uses the first cap's shape, font, legend style and colors. The back-right corner of each plate is left free for the prime tower.</p>
         <h3 class="maker-sub">Display piece</h3>
         <div class="row maker-range">
           <label for="makerDisplayScale">Size</label>

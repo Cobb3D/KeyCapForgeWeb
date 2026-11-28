@@ -1315,6 +1315,28 @@ async function main() {
   }
   liveState.buildCapsPlate = buildCapsPlate;
   {
+    // Letter set presets: fill the Letters box, so a maker can stock up on
+    // the letters that sell most (vowels, the most-used letters) without
+    // printing piles of Q's and Z's. Most-used = E T A O I N S H R D L U,
+    // the 12 most frequent letters in English, written A to Z so the
+    // plate order is alphabetical. Editing the box by hand switches the
+    // menu to whichever preset it matches, or Custom.
+    const setSel = document.getElementById('makerLetterSet');
+    const lettersBox = document.getElementById('makerLetters');
+    const norm = (v) => String(v || '').toUpperCase().replace(/\s+/g, '');
+    const syncSet = () => {
+      const v = norm(lettersBox.value);
+      const hit = [...setSel.options].find((o) => o.value !== 'custom' && o.value === v);
+      setSel.value = hit ? hit.value : 'custom';
+    };
+    setSel.addEventListener('change', () => {
+      if (setSel.value === 'custom') { lettersBox.focus(); return; }
+      lettersBox.value = setSel.value;
+    });
+    lettersBox.addEventListener('input', syncSet);
+    syncSet();
+  }
+  {
     const note = document.getElementById('makerCapsNote');
     const btn = document.getElementById('makerCapsBtn');
     const showCapsPlate = (plate) => showMakerPreview(
