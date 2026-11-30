@@ -7,6 +7,16 @@ e.g. 2026-10-08b; they're shown here in the current format.)
 
 ---
 
+## 11/30/2026a
+
+- **More room under the switch.** Switch clearance (the empty space
+  under the plate) is **7.0 mm** (was 5.5), since switches were still
+  touching the bottom of the base. Base thickness is **18.9 mm** (was
+  17.4) to make room: the extra 1.5 mm goes underneath, so the recess,
+  plate, switch and cap sit exactly where they did from the top. The
+  Switch clearance slider now goes up to 10 mm. Design codes made before
+  this still open with the base they were made with.
+
 ## 11/28/2026a
 
 - **Letter set menu** (Maker tools, Letter caps plate). Pick which letters

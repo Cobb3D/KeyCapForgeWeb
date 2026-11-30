@@ -9,6 +9,7 @@
 import { APP_VERSION } from './bugReport.js';
 
 export const WHATS_NEW = [
+  'More room under each switch in the base (7mm, was 5.5mm), so the switch no longer touches the bottom. The base is 1.5mm taller; the keys sit exactly where they did',
   'Maker tools: a Letter set menu for caps plates. Print just the vowels, just the most-used letters, or the less-used ones, so you don\'t stock up on letters that rarely sell',
   'New key size: lower, straight-sided keys with rounder corners',
   'Smoother emoji: built at a much finer resolution, so their outlines, eyes and mouths are no longer blocky',

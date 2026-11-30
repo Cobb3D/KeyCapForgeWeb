@@ -86,8 +86,13 @@ const settings = {
   // Base thickness went 16 -> 17.4 when the floor went 0.6 -> 2.0mm: the extra
   // 1.4mm is added underneath, so the recess, plate, and switch sit exactly
   // where they did relative to the top of the base.
-  baseFootprintMM: 21, baseThicknessMM: 17.4, floorThicknessMM: 2.0, plateHoleMM: 14, plateThicknessMM: 1.5,
-  clearanceMM: 15.8, clearanceHeightMM: 5.5, joinGapMM: 1.0, joinedBase: true, recessDepthMM: 8.0,
+  // 11/30/2026a: switches were still touching the floor at 5.5mm of switch
+  // clearance (an MX switch's pins reach about 6.8mm below the plate's
+  // bottom), so clearance went 5.5 -> 7.0mm and base thickness 17.4 ->
+  // 18.9mm. As with the floor, the extra 1.5mm is added underneath: the
+  // recess, plate and switch stay where they were from the top.
+  baseFootprintMM: 21, baseThicknessMM: 18.9, floorThicknessMM: 2.0, plateHoleMM: 14, plateThicknessMM: 1.5,
+  clearanceMM: 15.8, clearanceHeightMM: 7.0, joinGapMM: 1.0, joinedBase: true, recessDepthMM: 8.0,
   baseTopBevelMM: 0.8, baseBottomBevelMM: 0.8,
   // Extra thickness on the outside of a fused base (see baseOuterExtraFor).
   baseOuterWallExtraMM: 1.7,
