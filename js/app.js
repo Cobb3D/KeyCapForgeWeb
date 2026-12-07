@@ -69,11 +69,16 @@ const settings = {
   // Emoji stand proud of the cap's face, rounded (see emojiRelief in
   // keycapBuilder.js). Off = flat and flush, as before 11/10/2026d.
   emoji3D: true,
-  stemCavityWidthMM: 4.2, stemCavityThicknessMM: 1.35, stemCavityDepthMM: 3.5,
+  // Slot width 1.45mm (was 1.35 until 12/07/2026c): sockets sometimes split
+  // being pushed onto a switch. The switch's stem arms are about 1.3mm, and
+  // printed slots come out a little narrow, so 1.35 was a press fit that
+  // forced the post open. 1.45 still grips once printed.
+  stemCavityWidthMM: 4.2, stemCavityThicknessMM: 1.45, stemCavityDepthMM: 3.5,
   // Wall thickness of the stem boss, measured straight out from the end of
-  // each cross arm. 0.65mm gives a 5.5mm-diameter boss (4.2mm cross +
-  // 2 x 0.65mm), about the size of commercial keycaps' stems.
-  stemBossWallMM: 0.65,
+  // each cross arm. 0.8mm (was 0.65 until 12/07/2026c) gives a 5.8mm-
+  // diameter boss (4.2mm cross + 2 x 0.8mm), stronger against splitting and
+  // still small enough to slide inside box-style switches' rings.
+  stemBossWallMM: 0.8,
   // Solid top of the keycap above its hollow interior.
   topThicknessMM: 1.5,
   // baseThicknessMM (16, up from 9), clearanceHeightMM (5.5, new — see
@@ -1532,6 +1537,10 @@ async function main() {
     const LEGEND_STYLES = ['embossed', 'engraved', 'shineThrough'];
     if (mode !== 'letters') setMode('letters');
     for (const [k, v] of Object.entries(d.settings)) if (k in settings) settings[k] = Array.isArray(v) ? [...v] : v;
+    // The stem socket is fitted to the switch, not part of the design, so
+    // a code always gets today's socket (12/07/2026c), never the older,
+    // tighter one it was made with.
+    for (const k of ['stemCavityWidthMM', 'stemCavityThicknessMM', 'stemCavityDepthMM', 'stemBossWallMM']) settings[k] = DEFAULT_SETTINGS[k];
     // Menu settings must be values the menus have, or the default stays.
     for (const [id, key] of [['baseShape', 'baseShape'], ['keyringStyle', 'keyringStyle'], ['keyringSide', 'keyringSide']]) {
       const sel = document.getElementById(id);

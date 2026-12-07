@@ -7,6 +7,23 @@ e.g. 2026-10-08b; they're shown here in the current format.)
 
 ---
 
+## 12/07/2026c
+
+- **Switch socket that doesn't split.** Sockets sometimes cracked while
+  being pushed onto a switch. Three changes, all in the cap's stem post:
+  - The cross slot is **1.45 mm** wide (was 1.35). The switch's stem arms
+    are about 1.3 mm and printed slots come out a little narrow, so 1.35
+    was a press fit that forced the post open. The arm length (4.2 mm) and
+    depth (3.5 mm) are unchanged.
+  - The post's wall is **0.8 mm** (was 0.65), so the post is 5.8 mm
+    across (was 5.5).
+  - A small funnel at the socket's mouth, 0.25 mm wider on every side and
+    0.4 mm deep, lines the stem up so it slides in straight instead of
+    catching the edge.
+  The display piece's posts get the same socket.
+- Design codes always open with the new socket, whatever socket they were
+  made with, since it's fitted to the switch rather than part of the look.
+
 ## 12/07/2026b
 
 - **Wider keys, round corners back.** Keys are **19 mm** wide (was 18,

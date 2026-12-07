@@ -506,8 +506,7 @@ export function stemBoss(settings, ceilingZ, bossOuter, innerTop) {
   }
   // The socket's own opening — the annular lip a real switch's plastic
   // housing would sit against once the stem is seated — now at Z=0.
-  mesh.append(ringFaceBetween(bossOuter, crossOuter, 0, true));
-  mesh.append(loftShell(crossOuter, crossOuter, 0, depth, true));
+  socketWalls(mesh, bossOuter, crossOuter, depth);
   // The socket's roof: a flat cap over the cross-shaped hole at its full
   // depth, with the post solid above it all the way up to the crown. This
   // is what actually stops a switch stem. The post used to be hollow above
@@ -558,8 +557,7 @@ function displayPost(settings, ceilingZ, [cx, cy]) {
   const top = fillet > 0.05 ? at(rAtFlareTop + fillet) : at(rAtFlareTop);
   if (fillet > 0.05) mesh.append(loftShell(at(rAtFlareTop), top, filletStart, ceilingZ));
   const cross = crossProfile(settings.stemCavityWidthMM, settings.stemCavityThicknessMM).translated(cx, cy);
-  mesh.append(ringFaceBetween(at(r0), cross, 0, true, [cx, cy]));
-  mesh.append(loftShell(cross, cross, 0, depth, true));
+  socketWalls(mesh, at(r0), cross, depth, [cx, cy]);
   const { points, triangles } = earClip(cross);
   for (const [ia, ib, ic] of triangles) mesh.addTriangle([points[ia][0], points[ia][1], depth], [points[ic][0], points[ic][1], depth], [points[ib][0], points[ib][1], depth]);
   return { mesh, ceilingBoundary: top };
@@ -597,6 +595,35 @@ function displayStop(stop, ceilingZ) {
   const { points, triangles } = earClip(at(stop.r));
   for (const [ia, ib, ic] of triangles) mesh.addTriangle([points[ia][0], points[ia][1], 0], [points[ic][0], points[ic][1], 0], [points[ib][0], points[ib][1], 0]);
   return { mesh, ceilingBoundary: top };
+}
+
+// The socket's mouth is a small funnel: the cross is SOCKET_LEAD_IN_MM
+// wider on every side at the opening, narrowing to its true size
+// SOCKET_LEAD_IN_HEIGHT_MM up. Added 12/07/2026c because sockets sometimes
+// split while being pushed onto a switch: with a square-edged mouth the
+// stem's tips catch the edge and wedge the post open. The funnel lines the
+// stem up first, so it slides in straight. Below that height the socket is
+// its normal size, so the grip is unchanged.
+const SOCKET_LEAD_IN_MM = 0.25;
+const SOCKET_LEAD_IN_HEIGHT_MM = 0.4;
+function socketWalls(mesh, bossOuter, cross, depth, center) {
+  const c = center || [0, 0];
+  const lead = depth > SOCKET_LEAD_IN_HEIGHT_MM + 0.5;
+  // crossProfile with each size 2 x lead-in bigger is the cross offset
+  // outward by exactly the lead-in, with the same 12 corners in the same
+  // order, so it lofts point for point into the true cross.
+  const pts = cross.points;
+  const mouth = lead ? new Polygon2D(pts.map(([x, y]) => {
+    const dx = x - c[0], dy = y - c[1];
+    return [x + Math.sign(dx) * SOCKET_LEAD_IN_MM, y + Math.sign(dy) * SOCKET_LEAD_IN_MM];
+  })) : cross;
+  mesh.append(ringFaceBetween(bossOuter, mouth, 0, true, center));
+  if (lead) {
+    mesh.append(loftShell(mouth, cross, 0, SOCKET_LEAD_IN_HEIGHT_MM, true));
+    mesh.append(loftShell(cross, cross, SOCKET_LEAD_IN_HEIGHT_MM, depth, true));
+  } else {
+    mesh.append(loftShell(cross, cross, 0, depth, true));
+  }
 }
 
 function crossProfile(armLength, armThickness) {
