@@ -53,7 +53,11 @@ const settings = {
   // corners 1.6. designCode.js keeps its own frozen defaults, so older
   // codes still open at the size they were made.
   capWidthMM: 18, capTopWidthMM: 18, capHeightMM: 6, wallThicknessMM: 1.4,
-  cornerRadiusMM: 6, topBevelMM: 0.8, bottomBevelMM: 0.8,
+  // 4.5mm (was 6, 11/24/2026a to 12/07/2026a): the largest round that still
+  // lets the switch's square housing pass down through an 18mm cap's recess
+  // with the same 0.45mm gap all the way round. At 6mm the switch's corners
+  // stuck out, so the recess got wider bumps at its four corners.
+  cornerRadiusMM: 4.5, topBevelMM: 0.8, bottomBevelMM: 0.8,
   // 1.0mm so embossed letters (the default) visibly stand up from the cap.
   legendDepthMM: 1.0, legendSizeFraction: 0.62,
   // Emoji in their cap's legend colour, with dark details cut out, instead

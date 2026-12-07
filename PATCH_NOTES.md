@@ -7,6 +7,23 @@ e.g. 2026-10-08b; they're shown here in the current format.)
 
 ---
 
+## 12/07/2026a
+
+- **Even gap around the keys.** The cutout around each key was 0.45 mm
+  on the flat sides but up to about 0.9 mm at the corners, for two
+  reasons:
+  - The cutout's corners used the cap's own corner radius. They now use
+    the cap's radius plus the key clearance, so the gap stays the same
+    around the bends (this alone was opening the corners to ~0.64 mm).
+  - With 6 mm corners on an 18 mm cap, the switch's square housing is
+    too wide corner to corner to pass down through the cutout, so the
+    base added wider bumps at the four corners to let it through.
+    The default **Corner radius is now 4.5 mm** (was 6), the roundest that
+    still lets the switch through with an even gap. Version 2 uses 4.5 mm
+    too. A cap rounder than about 4.6 mm still gets the corner bumps.
+- Design codes made before this still open with the corners they were
+  made with.
+
 ## 11/30/2026a
 
 - **More room under the switch.** Switch clearance (the empty space

@@ -9,6 +9,7 @@
 import { APP_VERSION } from './bugReport.js';
 
 export const WHATS_NEW = [
+  'Even gap around every key: the cutout in the base is now the same 0.45mm all the way round, corners included. Keys have slightly less rounded corners (4.5mm, was 6mm) so the switch still fits through',
   'More room under each switch in the base (7mm, was 5.5mm), so the switch no longer touches the bottom. The base is 1.5mm taller; the keys sit exactly where they did',
   'Maker tools: a Letter set menu for caps plates. Print just the vowels, just the most-used letters, or the less-used ones, so you don\'t stock up on letters that rarely sell',
   'New key size: lower, straight-sided keys with rounder corners',

@@ -85,7 +85,12 @@ const SWITCH_POCKET_CLEARANCE_MM = 0.3;
 // they cross: between two neighbouring samples one outline is outermost
 // the whole way, along one of its own straight edges.
 export function recessOutlineFor(shape, settings) {
-  const capOutline = resamplePolygon(profileFor(shape, settings.capWidthMM + recessClearance(settings), settings.cornerRadiusMM), RESAMPLE_N);
+  // The recess is the cap's outline grown by the key clearance on every
+  // side, so its corners are rounder by that much too (radius + clearance).
+  // Until 12/07/2026 the recess reused the cap's own radius, which left the
+  // gap 0.45mm on the sides but about 0.64mm at the corners of a 6mm-radius
+  // cap.
+  const capOutline = resamplePolygon(profileFor(shape, settings.capWidthMM + recessClearance(settings), settings.cornerRadiusMM + keyClearanceFor(settings)), RESAMPLE_N);
   // A display piece's recess is the cap's outline blown up; its real-size
   // switches go in through the recess floor, well inside it. The gap to the
   // cap is a real one (display.sideClearance mm at full size), not the
@@ -93,7 +98,7 @@ export function recessOutlineFor(shape, settings) {
   // knocked sideways on its switches.
   if (settings.display) {
     const D = settings.display;
-    return resamplePolygon(profileFor(shape, settings.capWidthMM + 2 * D.sideClearance / D.scale, settings.cornerRadiusMM), RESAMPLE_N);
+    return resamplePolygon(profileFor(shape, settings.capWidthMM + 2 * D.sideClearance / D.scale, settings.cornerRadiusMM + D.sideClearance / D.scale), RESAMPLE_N);
   }
   const pocketSize = SWITCH_HOUSING_MM + 2 * SWITCH_POCKET_CLEARANCE_MM;
   const pocket = resamplePolygon(roundedRect(pocketSize, pocketSize, 0.5), RESAMPLE_N);
