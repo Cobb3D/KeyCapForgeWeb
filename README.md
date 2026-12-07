@@ -1,6 +1,6 @@
 # KeyCapForge Beta — Web
 
-**Version 12/07/2026a**
+**Version 12/07/2026b**
 
 *by Cobb3D*
 

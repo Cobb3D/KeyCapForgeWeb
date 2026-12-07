@@ -187,7 +187,7 @@
         <label class="checkbox letters-only"><input type="checkbox" id="joinedBase" checked> Fuse adjacent bases into one solid block</label>
         <label class="checkbox letters-only"><input type="checkbox" id="verticalLayout" checked> Vertical layout (hangs top-to-bottom)</label>
         <div class="advanced" data-adv="base">
-        <div class="slider-row letters-only"><label>Base footprint</label><input type="range" id="baseFootprint" min="16" max="24" step="0.1" value="21"><output>21.0mm</output></div>
+        <div class="slider-row letters-only"><label>Base footprint</label><input type="range" id="baseFootprint" min="16" max="24" step="0.1" value="22"><output>22.0mm</output></div>
         <div class="slider-row"><label>Key clearance</label><input type="range" id="keyClearance" min="0.3" max="1.5" step="0.05" value="0.45"><output>0.45mm</output></div>
         <p class="hint">Gap on each side between a keycap and the wall of its pocket, so the cap can press down without rubbing. Raise it if caps catch on the walls; lower it if they wobble.</p>
         <div class="slider-row letters-only"><label>Extra outer wall</label><input type="range" id="baseOuterWall" min="0" max="3" step="0.1" value="1.7"><output>1.7mm</output></div>
@@ -224,8 +224,8 @@
         <h2>Shape &amp; Size</h2>
         <div class="row letters-only key-versions">
           <label>Defaults</label>
-          <button type="button" class="btn ghost" id="keyVersion1" title="Top width 15.5, height 11.8, corners 1.6, flat (engraved) letters 0.6mm deep, Archivo Black">Version 1</button>
-          <button type="button" class="btn ghost" id="keyVersion2" title="Top width 18, height 6, corners 6, raised (embossed) letters 1.0mm, Chewy">Version 2</button>
+          <button type="button" class="btn ghost" id="keyVersion1" title="Width 18, top width 15.5, height 11.8, corners 1.6, flat (engraved) letters 0.6mm deep, Archivo Black, keys 21mm apart">Version 1</button>
+          <button type="button" class="btn ghost" id="keyVersion2" title="Width 19, top width 19, height 6, corners 6, raised (embossed) letters 1.0mm, Chewy, keys 22mm apart">Version 2</button>
         </div>
         <div class="row letters-only">
           <label>Shape (all caps)</label>
@@ -241,13 +241,13 @@
           </select>
         </div>
         <div class="advanced" data-adv="shape">
-        <div class="slider-row letters-only"><label>Base width</label><input type="range" id="capWidth" min="14" max="22" step="0.1" value="18"><output>18.0mm</output></div>
-        <div class="slider-row letters-only"><label>Top width</label><input type="range" id="capTopWidth" min="8" max="20" step="0.1" value="18"><output>18.0mm</output></div>
+        <div class="slider-row letters-only"><label>Base width</label><input type="range" id="capWidth" min="14" max="22" step="0.1" value="19"><output>19.0mm</output></div>
+        <div class="slider-row letters-only"><label>Top width</label><input type="range" id="capTopWidth" min="8" max="20" step="0.1" value="19"><output>19.0mm</output></div>
         <div class="slider-row"><label>Height</label><input type="range" id="capHeight" min="6" max="16" step="0.1" value="6"><output>6.0mm</output></div>
         <div class="slider-row"><label>Wall thickness</label><input type="range" id="wallThickness" min="0.8" max="2.5" step="0.05" value="1.4"><output>1.4mm</output></div>
         <div class="slider-row"><label>Top thickness</label><input type="range" id="topThickness" min="0.8" max="3" step="0.1" value="1.5"><output>1.5mm</output></div>
         <p class="hint logo-only">The logo is printed this thick, through the whole top of the clicker, so its colors run several layers deep.</p>
-        <div class="slider-row letters-only"><label>Corner radius</label><input type="range" id="cornerRadius" min="0" max="6" step="0.1" value="4.5"><output>4.5mm</output></div>
+        <div class="slider-row letters-only"><label>Corner radius</label><input type="range" id="cornerRadius" min="0" max="6" step="0.1" value="6"><output>6.0mm</output></div>
         <p class="hint letters-only" id="cornerRadiusHint">Only affects square-shaped caps — other shapes (round, hexagon, star, etc.) don't have independently-roundable corners in this model, so this has no visible effect on them.</p>
         <div class="slider-row letters-only"><label>Top bevel</label><input type="range" id="topBevel" min="0" max="2" step="0.05" value="0.8"><output>0.8mm</output></div>
         <div class="slider-row letters-only"><label>Bottom bevel</label><input type="range" id="bottomBevel" min="0" max="2" step="0.05" value="0.8"><output>0.8mm</output></div>

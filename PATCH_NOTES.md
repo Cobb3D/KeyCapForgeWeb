@@ -7,6 +7,25 @@ e.g. 2026-10-08b; they're shown here in the current format.)
 
 ---
 
+## 12/07/2026b
+
+- **Wider keys, round corners back.** Keys are **19 mm** wide (was 18,
+  top and bottom, so the sides stay straight) with **6 mm** corners again
+  (12/07/2026a had cut them to 4.5 mm). At 19 mm the switch fits down
+  through a 6 mm-cornered cutout with the same 0.45 mm gap all the way
+  round, so there are no corner bumps. (The roundest that works is about
+  6.3 mm at 19 mm wide, 4.6 mm at 18 mm.)
+- **Base footprint 22 mm** (was 21), so keys sit 22 mm apart and the
+  walls are as thick as before: 2.1 mm between keys, 2.75 mm round the
+  outside. Every base is 1 mm wider and 1 mm longer per key: a one-key
+  base is 25.4 mm wide (was 24.4); a five-key base is 5 mm longer.
+- **Version 1 / Version 2 buttons** now set the key spacing that goes
+  with their key size too: 21 mm for Version 1, 22 mm for Version 2.
+- Letters scale with the key, so they are about 5% bigger.
+- Old and new parts don't mix: a 19 mm key won't go in an 18 mm base,
+  and an 18 mm key sits loose in a 19 mm one. Design codes made before
+  this still open at 18 mm keys and 21 mm spacing, a matching pair.
+
 ## 12/07/2026a
 
 - **Even gap around the keys.** The cutout around each key was 0.45 mm

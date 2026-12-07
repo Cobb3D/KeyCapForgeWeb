@@ -52,12 +52,15 @@ const settings = {
   // base), 6mm tall, well-rounded corners. Was top 15.5, height 11.8,
   // corners 1.6. designCode.js keeps its own frozen defaults, so older
   // codes still open at the size they were made.
-  capWidthMM: 18, capTopWidthMM: 18, capHeightMM: 6, wallThicknessMM: 1.4,
-  // 4.5mm (was 6, 11/24/2026a to 12/07/2026a): the largest round that still
-  // lets the switch's square housing pass down through an 18mm cap's recess
-  // with the same 0.45mm gap all the way round. At 6mm the switch's corners
-  // stuck out, so the recess got wider bumps at its four corners.
-  cornerRadiusMM: 4.5, topBevelMM: 0.8, bottomBevelMM: 0.8,
+  // 19mm (was 18, 11/24/2026a to 12/07/2026a) so the 6mm corners still
+  // leave room for the switch's square housing to pass down through the
+  // recess with the same 0.45mm gap all the way round (see
+  // recessOutlineFor). An 18mm cap only allows about 4.6mm corners.
+  capWidthMM: 19, capTopWidthMM: 19, capHeightMM: 6, wallThicknessMM: 1.4,
+  // 6mm on the 19mm cap. The largest that keeps an even gap is about
+  // 6.3mm at 19mm wide (4.6mm at 18mm); rounder than that and the switch's
+  // corners stick out, so the recess gets wider bumps at its four corners.
+  cornerRadiusMM: 6, topBevelMM: 0.8, bottomBevelMM: 0.8,
   // 1.0mm so embossed letters (the default) visibly stand up from the cap.
   legendDepthMM: 1.0, legendSizeFraction: 0.62,
   // Emoji in their cap's legend colour, with dark details cut out, instead
@@ -95,7 +98,9 @@ const settings = {
   // bottom), so clearance went 5.5 -> 7.0mm and base thickness 17.4 ->
   // 18.9mm. As with the floor, the extra 1.5mm is added underneath: the
   // recess, plate and switch stay where they were from the top.
-  baseFootprintMM: 21, baseThicknessMM: 18.9, floorThicknessMM: 2.0, plateHoleMM: 14, plateThicknessMM: 1.5,
+  // 22mm (was 21) to go with the 19mm cap, so the walls stay as thick as
+  // before: 2.1mm between keys, 2.75mm round the outside.
+  baseFootprintMM: 22, baseThicknessMM: 18.9, floorThicknessMM: 2.0, plateHoleMM: 14, plateThicknessMM: 1.5,
   clearanceMM: 15.8, clearanceHeightMM: 7.0, joinGapMM: 1.0, joinedBase: true, recessDepthMM: 8.0,
   baseTopBevelMM: 0.8, baseBottomBevelMM: 0.8,
   // Extra thickness on the outside of a fused base (see baseOuterExtraFor).
@@ -1567,14 +1572,16 @@ async function main() {
   }
   // ---------- Default versions ----------
   // "Version 1" puts back the original defaults (before 11/22/2026b);
-  // "Version 2" the current ones (11/24/2026a). Only key size, letter
-  // style and font change; text, colors, base and keyring are kept.
+  // "Version 2" the current ones (11/24/2026a, 19mm keys from 12/07/2026b).
+  // Key size, letter style and font change, plus the key spacing (Base
+  // footprint) that goes with the key size; text, colors, the rest of the
+  // base and keyring are kept.
   // Version 2's values come from DEFAULT_SETTINGS and makeCap, so it
   // follows the defaults if they change again.
   const KEY_VERSIONS = {
-    1: { settings: { capWidthMM: 18, capTopWidthMM: 15.5, capHeightMM: 11.8, cornerRadiusMM: 1.6, legendDepthMM: 0.6 },
+    1: { settings: { capWidthMM: 18, capTopWidthMM: 15.5, capHeightMM: 11.8, cornerRadiusMM: 1.6, legendDepthMM: 0.6, baseFootprintMM: 21 },
          legendStyle: 'engraved', font: 'Archivo Black' },
-    2: { settings: Object.fromEntries(['capWidthMM', 'capTopWidthMM', 'capHeightMM', 'cornerRadiusMM', 'legendDepthMM'].map((k) => [k, DEFAULT_SETTINGS[k]])),
+    2: { settings: Object.fromEntries(['capWidthMM', 'capTopWidthMM', 'capHeightMM', 'cornerRadiusMM', 'legendDepthMM', 'baseFootprintMM'].map((k) => [k, DEFAULT_SETTINGS[k]])),
          legendStyle: 'embossed', font: 'Chewy' },
   };
   function applyKeyVersion(n) {
