@@ -54,7 +54,7 @@ const settings = {
   // codes still open at the size they were made.
   // 19mm (was 18, 11/24/2026a to 12/07/2026a) so the 6mm corners still
   // leave room for the switch's square housing to pass down through the
-  // recess with the same 0.45mm gap all the way round (see
+  // recess with the same gap all the way round (see
   // recessOutlineFor). An 18mm cap only allows about 4.6mm corners.
   capWidthMM: 19, capTopWidthMM: 19, capHeightMM: 6, wallThicknessMM: 1.4,
   // 6mm on the 19mm cap. The largest that keeps an even gap is about
@@ -111,7 +111,9 @@ const settings = {
   // Extra thickness on the outside of a fused base (see baseOuterExtraFor).
   baseOuterWallExtraMM: 1.7,
   // Gap on each side between a cap and its recess wall (keyClearanceFor).
-  keyClearanceMM: 0.45,
+  // 0.35mm since 12/16/2026a (was 0.45): with 0.45 a key could sit visibly
+  // off-centre in its cutout, wide on one side and a hairline on the other.
+  keyClearanceMM: 0.35,
   // Outline of a fused base: see BASE_SHAPES in baseShapes.js. Soft corners
   // is the default (10/23/2026a); 'rect' was before.
   baseShape: 'soft',
@@ -1541,6 +1543,10 @@ async function main() {
     // a code always gets today's socket (12/07/2026c), never the older,
     // tighter one it was made with.
     for (const k of ['stemCavityWidthMM', 'stemCavityThicknessMM', 'stemCavityDepthMM', 'stemBossWallMM']) settings[k] = DEFAULT_SETTINGS[k];
+    // Same for the gap round each key: a code made with the old 0.45mm
+    // default gets today's (12/16/2026a). A gap someone set on purpose
+    // (anything else) is kept.
+    if (settings.keyClearanceMM === 0.45) settings.keyClearanceMM = DEFAULT_SETTINGS.keyClearanceMM;
     // Menu settings must be values the menus have, or the default stays.
     for (const [id, key] of [['baseShape', 'baseShape'], ['keyringStyle', 'keyringStyle'], ['keyringSide', 'keyringSide']]) {
       const sel = document.getElementById(id);

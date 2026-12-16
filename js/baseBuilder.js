@@ -56,8 +56,9 @@ export function baseStackFor(settings) {
 // added later without this clamp being updated to match.
 // The gap on each side between a cap and its recess wall is the Key
 // clearance setting (keyClearanceMM): 0.3mm until 10/18/2026, when printed
-// caps sometimes rubbed the walls; now 0.45mm by default.
-export const DEFAULT_KEY_CLEARANCE_MM = 0.45;
+// caps sometimes rubbed the walls; 0.45mm from then until 12/16/2026a, when
+// keys sat visibly off-centre in that much room; now 0.35mm by default.
+export const DEFAULT_KEY_CLEARANCE_MM = 0.35;
 export function keyClearanceFor(settings) {
   return Math.max(0, settings.keyClearanceMM ?? DEFAULT_KEY_CLEARANCE_MM);
 }

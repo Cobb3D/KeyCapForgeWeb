@@ -9,6 +9,7 @@
 import { APP_VERSION } from './bugReport.js';
 
 export const WHATS_NEW = [
+  'Tighter gap around each key (0.35mm, was 0.45), so keys sit centred in the base instead of leaning to one side',
   'Stronger switch socket under each key: it pushes onto the switch more easily and no longer splits, and still holds snug',
   'Even gap around every key: the cutout in the base is now the same 0.45mm all the way round, corners included. Keys are 1mm wider (19mm) to make room, and the base grows 1mm with them',
   'More room under each switch in the base (7mm, was 5.5mm), so the switch no longer touches the bottom. The base is 1.5mm taller; the keys sit exactly where they did',

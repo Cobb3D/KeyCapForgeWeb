@@ -7,6 +7,23 @@ e.g. 2026-10-08b; they're shown here in the current format.)
 
 ---
 
+## 12/16/2026a
+
+- **Smaller gap around each key: 0.35 mm** (was 0.45). With 0.45 mm on
+  each side, the play in the switch stem and socket let a key sit visibly
+  off-centre: a hairline on one side and a wide gap on the other. The
+  cutout itself was already even; a tighter one keeps the key centred.
+  The cutout is 0.2 mm smaller each way (19.7 mm for a 19 mm key) with
+  6.35 mm corners, so the gap still stays even round the bends, and the
+  switch still fits down through it.
+- Keys printed for 12/07/2026b–c bases fit the new bases too, just closer.
+- The Key clearance slider (Maker tools) starts at 0.35 mm; it still goes
+  from 0.3 to 1.5 mm.
+- Design codes made with the old 0.45 mm default open with the new gap.
+  A code with a gap someone set on purpose keeps it.
+
+---
+
 ## 12/07/2026c
 
 - **Switch socket that doesn't split.** Sockets sometimes cracked while
