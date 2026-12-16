@@ -111,9 +111,10 @@ const settings = {
   // Extra thickness on the outside of a fused base (see baseOuterExtraFor).
   baseOuterWallExtraMM: 1.7,
   // Gap on each side between a cap and its recess wall (keyClearanceFor).
-  // 0.35mm since 12/16/2026a (was 0.45): with 0.45 a key could sit visibly
-  // off-centre in its cutout, wide on one side and a hairline on the other.
-  keyClearanceMM: 0.35,
+  // Tried 0.35mm in 12/16/2026a and put back to 0.45 in 12/16/2026b: printed
+  // keys' flat sides bulge about 0.3mm in the middle, so the middle gap
+  // (about 0.3mm at 0.45) would have been about 0.2mm and the key could rub.
+  keyClearanceMM: 0.45,
   // Outline of a fused base: see BASE_SHAPES in baseShapes.js. Soft corners
   // is the default (10/23/2026a); 'rect' was before.
   baseShape: 'soft',
@@ -1543,10 +1544,10 @@ async function main() {
     // a code always gets today's socket (12/07/2026c), never the older,
     // tighter one it was made with.
     for (const k of ['stemCavityWidthMM', 'stemCavityThicknessMM', 'stemCavityDepthMM', 'stemBossWallMM']) settings[k] = DEFAULT_SETTINGS[k];
-    // Same for the gap round each key: a code made with the old 0.45mm
-    // default gets today's (12/16/2026a). A gap someone set on purpose
-    // (anything else) is kept.
-    if (settings.keyClearanceMM === 0.45) settings.keyClearanceMM = DEFAULT_SETTINGS.keyClearanceMM;
+    // Same for the gap round each key: a code made with 12/16/2026a's 0.35mm
+    // default gets today's 0.45mm. A gap someone set on purpose (anything
+    // else) is kept.
+    if (settings.keyClearanceMM === 0.35) settings.keyClearanceMM = DEFAULT_SETTINGS.keyClearanceMM;
     // Menu settings must be values the menus have, or the default stays.
     for (const [id, key] of [['baseShape', 'baseShape'], ['keyringStyle', 'keyringStyle'], ['keyringSide', 'keyringSide']]) {
       const sel = document.getElementById(id);

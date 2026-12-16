@@ -1,6 +1,6 @@
 # KeyCapForge Beta — Web
 
-**Version 12/16/2026a**
+**Version 12/16/2026b**
 
 *by Cobb3D*
 
@@ -2097,7 +2097,7 @@ first thing to check.
   not yet in the slicer.
 
 - **Key clearance setting.** `keyClearanceMM` (slider "Key clearance",
-  0.3–1.5mm, default 0.35 since 12/16/2026a, 0.45 before) is the gap on each side between a cap and its
+  0.3–1.5mm, default 0.45; 12/16/2026a tried 0.35) is the gap on each side between a cap and its
   recess wall: `keyClearanceFor` in js/baseBuilder.js, used for the recess
   outline, the keyring overlap limit and the shaped-outline cache; the logo
   clicker's recess uses it too (LOGO_FIT.clearanceMM is now its fallback).

@@ -7,9 +7,23 @@ e.g. 2026-10-08b; they're shown here in the current format.)
 
 ---
 
+## 12/16/2026b
+
+- **Key gap back to 0.45 mm.** 12/16/2026a made it 0.35 mm, but printed
+  keys' flat sides bulge about 0.3 mm in the middle (the base's walls
+  print straight), so the gap in the middle of each side is about 0.3 mm
+  at 0.45 and would have been about 0.2 mm at 0.35, close enough for a key
+  to rub. The Key clearance slider starts at 0.45 mm again.
+- Design codes made on 12/16/2026a (0.35 mm) open at 0.45 mm; a gap set on
+  purpose to anything else is kept.
+- The key and cutout are straight in the file; the bulge is from printing.
+  Not fixed yet.
+
+---
+
 ## 12/16/2026a
 
-- **Smaller gap around each key: 0.35 mm** (was 0.45). With 0.45 mm on
+- **Smaller gap around each key: 0.35 mm (put back in 12/16/2026b)** (was 0.45). With 0.45 mm on
   each side, the play in the switch stem and socket let a key sit visibly
   off-centre: a hairline on one side and a wide gap on the other. The
   cutout itself was already even; a tighter one keeps the key centred.

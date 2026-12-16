@@ -111,7 +111,7 @@ export const LOGO_FIT = {
   capSquareMM: 16.8,      // cap always covers this square around the stem:
                           // a 14mm hollow for the switch top + 1.4mm walls
   capSquareRadiusMM: 2.5,
-  clearanceMM: 0.35,      // gap between the cap and the base recess (the Key
+  clearanceMM: 0.45,      // gap between the cap and the base recess (the Key
                           // clearance setting overrides it)
   switchPocketMM: 16.2,   // the switch housing (15.6mm) + 0.3mm each side
   baseWallMM: 2.5,        // base wall around the recess
